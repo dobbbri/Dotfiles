@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Arquivos temporários e de backup do Emacs
+*~
+\#*\#
+.\#*
+*.elc
+auto-save-list/
+tramp
+.org-id-locations
+
+# Arquivos locais e caches do Doom Emacs
+.local/
+custom.el

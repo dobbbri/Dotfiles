@@ -1,0 +1,52 @@
+# --- Focar Janelas (Alt + hjkl) ---
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# --- Mover / Trocar Janelas de Lugar (Shift + Alt + hjkl) ---
+shift + alt - h : yabai -m window --swap west
+shift + alt - j : yabai -m window --swap south
+shift + alt - k : yabai -m window --swap north
+shift + alt - l : yabai -m window --swap east
+
+# --- Redimensionar Janelas (Ctrl + Alt + hjkl) ---
+ctrl + alt - h : yabai -m window --resize left:-40:0; yabai -m window --resize right:-40:0
+ctrl + alt - j : yabai -m window --resize bottom:0:40; yabai -m window --resize top:0:40
+ctrl + alt - k : yabai -m window --resize top:0:-40; yabai -m window --resize bottom:0:-40
+ctrl + alt - l : yabai -m window --resize right:40:0; yabai -m window --resize left:40:0
+
+# --- Layout e Estado da Janela ---
+# Equalizar tamanho das janelas
+alt - 0 : yabai -m space --balance
+
+# Alternar tela cheia (zoom)
+alt - f : yabai -m window --toggle zoom-fullscreen
+
+# Alternar janela entre flutuante e tiling (centralizada)
+alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
+
+# Girar árvore de janelas em 90 graus
+alt - r : yabai -m space --rotate 90
+
+# foco para a próxima janela, voltando à primeira no fim
+alt - tab : yabai -m window --focus next || yabai -m window --focus first
+
+# Ir para o Space N (cria automaticamente se ainda não existir)
+alt - 1 : ~/.config/yabai/focus_or_create_space.sh 1 focus
+alt - 2 : ~/.config/yabai/focus_or_create_space.sh 2 focus
+alt - 3 : ~/.config/yabai/focus_or_create_space.sh 3 focus
+alt - 4 : ~/.config/yabai/focus_or_create_space.sh 4 focus
+alt - 5 : ~/.config/yabai/focus_or_create_space.sh 5 focus
+
+# Mover a janela focada para o Space N e ir junto
+shift + alt - 1 : ~/.config/yabai/focus_or_create_space.sh 1 move
+shift + alt - 2 : ~/.config/yabai/focus_or_create_space.sh 2 move
+shift + alt - 3 : ~/.config/yabai/focus_or_create_space.sh 3 move
+shift + alt - 4 : ~/.config/yabai/focus_or_create_space.sh 4 move
+shift + alt - 5 : ~/.config/yabai/focus_or_create_space.sh 5 move
+
+# --- Abrir aplicativos ---
+alt - e : open ~
+alt - b : open -a Safari
+alt - g : open -a Ghostty

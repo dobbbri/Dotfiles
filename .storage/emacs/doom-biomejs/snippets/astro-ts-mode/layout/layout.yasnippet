@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: Astro Base Layout
+# key: layout
+# --
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "${1:Descrição padrão}" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="${2:min-h-screen antialiased}">
+    <slot />
+  </body>
+</html>

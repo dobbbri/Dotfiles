@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+set -x
+
+# ====== Variáveis =============================
+# Sem arrays associativos: o bash 3.2 do macOS não suporta
+
+gap=8
+
+border_focused="0xE0808080"
+border_normal="0x00010101"
+preselect="0xE02d74da"
+border_width="2.0"
+
+# ===== Loading Scripting Additions ============
+
+# See: https://github.com/koekeishiya/yabai/wiki/Installing-yabai-(latest-release)#macos-big-sur---automatically-load-scripting-addition-on-startup
+sudo yabai --load-sa
+yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+
+# ===== Tiling setting =========================
+
+yabai -m config layout bsp
+
+yabai -m config top_padding "$gap"
+yabai -m config bottom_padding "$gap"
+yabai -m config left_padding "$gap"
+yabai -m config right_padding "$gap"
+yabai -m config window_gap "$gap"
+
+yabai -m config mouse_follows_focus off
+yabai -m config focus_follows_mouse off
+
+yabai -m config window_opacity off
+yabai -m config window_shadow float
+
+yabai -m config insert_feedback_color "$preselect"
+
+yabai -m config active_window_opacity 1.0
+yabai -m config normal_window_opacity 0.90
+yabai -m config split_ratio 0.50
+
+yabai -m config auto_balance off
+
+yabai -m config mouse_modifier fn
+yabai -m config mouse_action1 move
+yabai -m config mouse_action2 resize
+
+# ===== Rules ==================================
+
+yabai -m rule --add label="Finder" app="^Finder$" title="(Co(py|nnect)|Move|Info|Pref)" manage=off
+yabai -m rule --add label="Safari" app="^Safari$" title="^(General|(Tab|Password|Website|Extension)s|AutoFill|Se(arch|curity)|Privacy|Advanced)$" manage=off
+yabai -m rule --add label="System Settings" app="^(System Settings|Ajustes do Sistema)$" title=".*" manage=off
+yabai -m rule --add label="App Store" app="^App Store$" manage=off
+yabai -m rule --add label="Activity Monitor" app="^Activity Monitor$" manage=off
+yabai -m rule --add label="Calculator" app="^Calculator$" manage=off
+yabai -m rule --add label="Software Update" title="Software Update" manage=off
+yabai -m rule --add label="About This Mac" app="System Information" title="About This Mac" manage=off
+
+# ===== Bordas (JankyBorders) ==================
+
+# Procura no PATH, em ~/.local/bin e na pasta onde foi compilado
+for borders_bin in "$(command -v borders)" "$HOME/.local/bin/borders" "$HOME/JankyBorders/bin/borders"; do
+  [ -x "$borders_bin" ] && break
+done
+
+if [ -x "$borders_bin" ]; then
+  "$borders_bin" active_color="$border_focused" inactive_color="$border_normal" width="$border_width" &
+else
+  echo "yabai: binário do borders não encontrado" >&2
+fi
+
+set +x
+printf "yabai: configuration loaded...\\n"

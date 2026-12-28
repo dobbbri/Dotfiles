@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: React Arrow Function Component
+# key: rafce
+# --
+interface ${1:`(file-name-base (or (buffer-file-name) "Component"))`}Props {
+  $2
+}
+
+export function ${1:`(file-name-base (or (buffer-file-name) "Component"))`}({ $3 }: ${1}Props) {
+  return (
+    <div className="$4">
+      $0
+    </div>
+  );
+}

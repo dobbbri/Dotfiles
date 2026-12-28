@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: Async Typed Function
+# key: afn
+# --
+export async function ${1:fetchData}<T>(${2:url: string}): Promise<T> {
+  const response = await fetch(${3:url});
+  if (!response.ok) {
+    throw new Error(\`Erro HTTP: \${response.status}\`);
+  }
+  return response.json() as Promise<T>;
+}

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: Astro Component
+# key: comp
+# --
+---
+interface Props {
+  ${1:title}: ${2:string};
+}
+
+const { $1 } = Astro.props;
+---
+
+<${3:section} class="${4:container mx-auto}">
+  $0
+</$3>

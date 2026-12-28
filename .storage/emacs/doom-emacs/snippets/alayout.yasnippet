@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: Astro HTML Layout Base
+# key: alayout
+# --
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body class="${1:min-h-screen bg-neutral-950 text-neutral-100}">
+    <slot />
+  </body>
+</html>

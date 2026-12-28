@@ -1,0 +1,132 @@
+# ~/.dotfiles-mac/amethyst/.amethyst.yml
+# Instalar com: cd ~/.dotfiles-mac && stow amethyst
+# (no repositório o arquivo pode se chamar _amethyst.yml; renomeie para .amethyst.yml)
+# Referência: https://ianyh.com/amethyst/
+#
+# Modificadores:
+#   mod1 = control + option          (C-M- no Emacs)
+#   mod2 = control + option + shift  (C-M-S- no Emacs)
+#
+# Para não colidir com o Emacs, o mod1 evita C-M-j/k/f/t (indent-new-line,
+# kill-sexp, forward-sexp, transpose-sexps). Esses comandos foram movidos
+# para o mod2 ou para outras teclas.
+
+layouts:
+  - bsp
+  - tall
+  - wide
+  - fullscreen
+
+mod1:
+  - control
+  - option
+mod2:
+  - control
+  - option
+  - shift
+
+# ---------- Gaps (gap=8 do yabairc) ----------
+window-margins: true
+window-margin-size: 8
+smart-window-margins: true
+screen-padding-left: 8
+screen-padding-right: 8
+screen-padding-top: 8
+screen-padding-bottom: 8
+
+# ---------- Comportamento ----------
+focus-follows-mouse: false
+mouse-follows-focus: false
+mouse-swaps-windows: true
+mouse-resizes-windows: true
+enables-layout-hud: true
+enables-layout-hud-on-space-change: false
+new-windows-to-main: false
+follow-space-thrown-windows: true
+restore-layouts-on-launch: true
+
+# ---------- Apps que não entram no tiling ----------
+floating-is-blacklist: true
+floating:
+  - com.apple.systempreferences
+  - com.apple.AppStore
+  - com.apple.ActivityMonitor
+  - com.apple.calculator
+  - com.apple.SoftwareUpdate
+  - com.apple.SystemProfiler
+
+# ---------- Foco: mod1 + h/l ----------
+# O Amethyst não tem foco direcional, só janela anterior/próxima.
+# h/l no lugar de j/k para evitar C-M-j e C-M-k do Emacs.
+focus-ccw:
+  mod: mod1
+  key: h
+focus-cw:
+  mod: mod1
+  key: l
+
+# ---------- Trocar janelas: mod2 + j/k ----------
+swap-cw:
+  mod: mod2
+  key: j
+swap-ccw:
+  mod: mod2
+  key: k
+swap-main:
+  mod: mod1
+  key: enter
+
+# ---------- Redimensionar área principal: mod2 + h/l ----------
+shrink-main:
+  mod: mod2
+  key: h
+expand-main:
+  mod: mod2
+  key: l
+
+# ---------- Layout e estado ----------
+# mod1+0: reavaliar/reequilibrar janelas (útil quando fecha o Emacs)
+reevaluate-windows:
+  mod: mod1
+  key: "0"
+
+# mod2+f: layout fullscreen (era mod1+f, que colide com C-M-f)
+select-fullscreen-layout:
+  mod: mod2
+  key: f
+cycle-layout:
+  mod: mod1
+  key: space
+cycle-layout-backward:
+  mod: mod2
+  key: space
+select-bsp-layout:
+  mod: mod2
+  key: b
+select-tall-layout:
+  mod: mod2
+  key: a
+# mod2+y: alternar flutuante (era mod1+t, que colide com C-M-t)
+toggle-float:
+  mod: mod2
+  key: y
+toggle-tiling:
+  mod: mod2
+  key: t
+
+# ---------- Mover janela para o Space N e ir junto: mod2 + N ----------
+throw-space-1:
+  mod: mod2
+  key: "1"
+throw-space-2:
+  mod: mod2
+  key: "2"
+throw-space-3:
+  mod: mod2
+  key: "3"
+throw-space-4:
+  mod: mod2
+  key: "4"
+throw-space-5:
+  mod: mod2
+  key: "5"

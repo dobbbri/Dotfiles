@@ -1,0 +1,79 @@
+# Ghostty config
+# Caminhos: ~/.config/ghostty/config  (ou ~/Library/Application Support/com.mitchellh.ghostty/config)
+# Recarregar: cmd+shift+, | Validar: ghostty +validate-config
+
+theme = Catppuccin Mocha
+
+# ---------------------------------------------------------------- Fonte
+# (Ghostty desenha box-drawing e powerline nativamente; não existe
+#  opção "builtin_box_drawing" — o comportamento já vem ligado.)
+# font-family = "Lekton Nerd Font Mono"
+font-family = "Nerdwand Mono"
+# font-family = "JetBrainsMono Nerd Font"
+# font-family = "Aporetic Sans Mono"
+# font-family = "AtkynsonMono Nerd Font"
+# font-family = "UbuntuSansMono Nerd Font"
+# font-family = "UbuntuMono Nerd Font"
+
+font-size = 16
+# font-size = 18
+
+# Lekton é uma fonte fina: no macOS isso deixa o texto mais encorpado
+# font-thicken = true
+adjust-cell-height = 14%
+
+# ---------------------------------------------------------------- Seleção / clipboard
+# Copiar automaticamente ao selecionar (clipboard do sistema)
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+
+# ---------------------------------------------------------------- Janela
+# background-opacity = 0.75
+# em versões antigas: background-blur-radius = 20
+# background-blur = true
+# startup maximizado
+maximize = true
+window-padding-x = 0
+window-padding-y = 0
+# window-padding-balance = false
+window-save-state = never
+confirm-close-surface = false
+quit-after-last-window-closed = true
+
+# macOS
+macos-titlebar-style = tabs
+# Option esquerdo = Meta (Emacs/Doom no terminal)
+macos-option-as-alt = left
+
+# ---------------------------------------------------------------- Cursor / mouse
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+# ---------------------------------------------------------------- Shell
+shell-integration = zsh
+window-inherit-working-directory = true
+
+# ---------------------------------------------------------------- Tema
+# Veja os temas disponíveis com: ghostty +list-themes
+# theme = catppuccin-mocha
+# theme = light:catppuccin-latte,dark:catppuccin-mocha
+
+# ---------------------------------------------------------------- copy paste
+# Copiar automaticamente ao selecionar texto com o mouse
+copy-on-select = clipboard
+
+# Remover espaços extras no final das linhas copiadas
+clipboard-trim-trailing-spaces = true
+
+# Evitar aviso ao colar comandos com múltiplas linhas
+# (Mantenha como true se costuma colar scripts diretamente da web)
+clipboard-paste-protection = false
+
+# Botão direito: copia se houver seleção, cola se não houver
+right-click-action = copy-or-paste
+
+# Atalhos padrão do macOS (já ativos por padrão, mantidos para referência)
+keybind = cmd+c=copy_to_clipboard
+keybind = cmd+v=paste_from_clipboard
+keybind = cmd+alt+v=paste_from_selection

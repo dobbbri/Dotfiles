@@ -1,0 +1,49 @@
+# --- Focar Janelas (Alt + hjkl) ---
+ralt - h : yabai -m window --focus west
+ralt - j : yabai -m window --focus south
+ralt - k : yabai -m window --focus north
+ralt - l : yabai -m window --focus east
+
+# --- Mover / Trocar Janelas de Lugar (Shift + Alt + hjkl) ---
+shift + ralt - h : yabai -m window --swap west
+shift + ralt - j : yabai -m window --swap south
+shift + ralt - k : yabai -m window --swap north
+shift + ralt - l : yabai -m window --swap east
+
+# --- Redimensionar Janelas (Ctrl + Alt + hjkl) ---
+ctrl + ralt - h : yabai -m window --resize left:-40:0; yabai -m window --resize right:-40:0
+ctrl + ralt - j : yabai -m window --resize bottom:0:40; yabai -m window --resize top:0:40
+ctrl + ralt - k : yabai -m window --resize top:0:-40; yabai -m window --resize bottom:0:-40
+ctrl + ralt - l : yabai -m window --resize right:40:0; yabai -m window --resize left:40:0
+
+# --- Layout e Estado da Janela ---
+# Equalizar tamanho das janelas
+ralt - 0 : yabai -m space --balance
+
+# Alternar tela cheia (zoom)
+ralt - f : yabai -m window --toggle zoom-fullscreen
+
+# Alternar janela entre flutuante e tiling (centralizada)
+ralt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
+
+# Girar árvore de janelas em 90 graus
+ralt - r : yabai -m space --rotate 90
+
+# Ir para o Space N (cria automaticamente se ainda não existir)
+ralt - 1 : ~/.config/yabai/focus_or_create_space.sh 1 focus
+ralt - 2 : ~/.config/yabai/focus_or_create_space.sh 2 focus
+ralt - 3 : ~/.config/yabai/focus_or_create_space.sh 3 focus
+ralt - 4 : ~/.config/yabai/focus_or_create_space.sh 4 focus
+ralt - 5 : ~/.config/yabai/focus_or_create_space.sh 5 focus
+
+# Mover a janela focada para o Space N e ir junto
+shift + ralt - 1 : ~/.config/yabai/focus_or_create_space.sh 1 move
+shift + ralt - 2 : ~/.config/yabai/focus_or_create_space.sh 2 move
+shift + ralt - 3 : ~/.config/yabai/focus_or_create_space.sh 3 move
+shift + ralt - 4 : ~/.config/yabai/focus_or_create_space.sh 4 move
+shift + ralt - 5 : ~/.config/yabai/focus_or_create_space.sh 5 move
+
+# --- Abrir aplicativos ---
+ralt - return : open -a Ghostty
+ralt - e : open ~
+ralt - b : open -a Safari
