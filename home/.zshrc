@@ -5,9 +5,9 @@ path=(
 	# Emacs (porta emacs-app): `emacs` e `emacsclient` da mesma instalação
 	/Applications/MacPorts/Emacs.app/Contents/MacOS
 	/Applications/MacPorts/Emacs.app/Contents/MacOS/bin
+  /usr/local/bin
 	/opt/local/bin
 	/opt/local/sbin
-  /usr/local/bin
 	$HOME/nvim-macos-x86_64/bin
 	$HOME/.local/bin
 	$HOME/.config/emacs/bin

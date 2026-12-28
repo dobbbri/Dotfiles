@@ -5,7 +5,7 @@ set -euo pipefail
 DOOM_REPO="https://github.com/doomemacs/doomemacs"
 EMACS_DIR="$HOME/.config/emacs"
 DOOM_DIR="$HOME/.config/doom"
-DOTFILES_DIR="$HOME/.dotfiles-mac"
+DOTFILES_DIR="$HOME/Dotfiles"
 STOW_PKG="doom-emacs"
 PKG_DIR="$DOTFILES_DIR/$STOW_PKG"
 EMACS_APP="/Applications/MacPorts/Emacs.app"
