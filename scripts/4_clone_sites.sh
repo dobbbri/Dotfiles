@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# git clone git@github.com:dobbbri/dotfiles.git
+# git clone git@github.com:dobbbri/Dotfiles.git
 # git clone git@github.com:elisapetcare/epc_in_dev.git
 # git clone git@github.com:dobbbri/elisa_pet_care_v2.git
 # git clone git@github.com:dobbbri/Projects.git

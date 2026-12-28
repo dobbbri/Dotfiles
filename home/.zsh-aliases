@@ -5,9 +5,9 @@
 alias hh='cd ~'
 
 # dotfiles
-alias ff='cd ~/.dotfiles-mac/'
-alias sc='cd ~/.dotfiles-mac/scripts/'
-alias vv='cd ~/.dotfiles-mac/config/nvim/'
+alias ff='cd ~/Dotfiles/'
+alias sc='cd ~/Dotfiles/scripts/'
+alias vv='cd ~/Dotfiles/config/nvim/'
 
 # folders  (dd renomeado para dev: `dd` é um comando do sistema)
 alias ww='cd ~/Work/'

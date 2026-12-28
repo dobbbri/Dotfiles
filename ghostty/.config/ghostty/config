@@ -7,8 +7,8 @@ theme = Catppuccin Mocha
 # ---------------------------------------------------------------- Fonte
 # (Ghostty desenha box-drawing e powerline nativamente; não existe
 #  opção "builtin_box_drawing" — o comportamento já vem ligado.)
-# font-family = "Lekton Nerd Font Mono"
-font-family = "Nerdwand Mono"
+font-family = "Lekton Nerd Font Mono"
+# font-family = "Nerdwand Mono"
 # font-family = "JetBrainsMono Nerd Font"
 # font-family = "Aporetic Sans Mono"
 # font-family = "AtkynsonMono Nerd Font"

@@ -1,3 +1,3 @@
 # .dotfiles-mac
 
-git clone git@github.com:dobbbri/.dotfiles-mac.git
+git clone git@github.com:dobbbri/Dotfiles.git
