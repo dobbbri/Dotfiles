@@ -2,7 +2,7 @@
 # Copy this file to ~/.config/rift/config.toml or $HOME~/.config/rift/config.toml
 
 [settings]
-# run_on_start = ["/bin/sh -c 'exec \"$HOME/.local/bin/borders\"'"]
+run_on_start = ["/bin/sh -c 'exec \"$HOME/.local/bin/borders\"'"]
 # Animations
 # - animate: master switch for all window animations
 # - animation_duration: seconds per animation, or settling time for spring. 0.0 is instant.
@@ -248,7 +248,7 @@ mode = "all" # "all"
 active_label = "index"
 # options are "layout" (layout previews), "label" (i3-style), or "text" (current workspace only)
 # "text" follows the active menu bar and ignores mode, show_empty, and current_display_only
-display_style = "layout"
+display_style = "label"
 # add brackets (e.g. "[2]") around fullscreen workspace indicators
 show_fullscreen_indicator = false
 # .ron files in this folder appear under Layout Files in the menu bar
