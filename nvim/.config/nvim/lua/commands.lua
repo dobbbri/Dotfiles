@@ -1,4 +1,4 @@
---- save cursor postion ---
+--- save cursor position ---
 vim.api.nvim_create_autocmd("BufReadPost", {
   callback = function()
     local mark = vim.api.nvim_buf_get_mark(0, '"')
@@ -9,10 +9,16 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
---- treesitter highlight ---
+--- treesitter highlight, indent & folds ---
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "<filetype>" },
-  callback = function() vim.treesitter.start() end,
+  group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+  callback = function(args)
+    if pcall(vim.treesitter.start, args.buf) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.wo[0][0].foldmethod = "expr"
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
+  end,
 })
 
 --- TextYankPost ---
@@ -26,7 +32,6 @@ vim.api.nvim_create_autocmd("User", {
   pattern = "MiniFilesBufferCreate",
   callback = function(args)
     local buf_id = args.data.buf_id
-    -- Map <CR> to open the file and close the explorer window
     vim.keymap.set(
       "n",
       "<CR>",
@@ -40,14 +45,12 @@ vim.api.nvim_create_autocmd("User", {
 vim.api.nvim_create_autocmd("ColorScheme", {
   pattern = "*",
   callback = function()
-    vim.api.nvim_set_hl(0, "FloatBorder", { link = "NormalFloat" })
-    vim.api.nvim_set_hl(0, "MiniPickBorder", { link = "MiniFilesBorder" })
-    vim.api.nvim_set_hl(0, "MiniPickNormal", { link = "MiniFilesNormal" })
     vim.api.nvim_set_hl(0, "FloatBorder", { link = "MiniFilesBorder" })
     vim.api.nvim_set_hl(0, "NormalFloat", { link = "MiniFilesNormal" })
+    vim.api.nvim_set_hl(0, "MiniPickBorder", { link = "MiniFilesBorder" })
+    vim.api.nvim_set_hl(0, "MiniPickNormal", { link = "MiniFilesNormal" })
     vim.api.nvim_set_hl(0, "Directory", { bg = "NONE" })
     vim.api.nvim_set_hl(0, "Comment", { bg = "NONE" })
-    --     -- vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
     vim.api.nvim_set_hl(0, "StatusLine", { bg = "#2b3335" })
     vim.api.nvim_set_hl(0, "Pmenu", { fg = "#ffffff", bg = "#2f363d" })
   end,

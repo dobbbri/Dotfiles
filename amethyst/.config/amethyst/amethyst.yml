@@ -1,0 +1,129 @@
+# Layout único ativo
+layouts:
+  - tall
+
+# Modificadores espelhando o padrão Rift
+# mod1 = Alt (Option)
+mod1:
+  - option
+
+# mod2 = Alt + Shift (comb1 no Rift)
+mod2:
+  - option
+  - shift
+
+# mod3 = Ctrl + Alt
+mod3:
+  - control
+  - option
+
+# Margens uniformes (8px nas bordas e 8px entre janelas, igual ao gaps outer/inner = 8 do Rift)
+window-margins: true
+window-margin-size: 8
+smart-window-margins: false
+screen-padding-top: 0
+screen-padding-bottom: 0
+screen-padding-left: 0
+screen-padding-right: 0
+
+# Comportamento geral
+mouse-follows-focus: false
+focus-follows-mouse: false
+follow-space-thrown-windows: true
+enables-layout-hud: true
+enables-layout-hud-on-space-change: true
+restore-layouts-on-launch: true
+new-windows-to-main: false
+
+# Exceções de aplicativos (mesma lista do app_rules do Rift)
+floating-is-blacklist: true
+floating:
+  - id: "com.apple.systempreferences"
+  - id: "com.apple.calculator"
+  - id: "com.apple.finder"
+  - id: "com.apple.ActivityMonitor"
+  - id: "com.apple.AppStore"
+
+# --- ATALHOS NO PADRÃO RIFT ---
+
+# Foco (Alt + J / K / Tab)
+focus-cw:
+  mod: mod1
+  key: j
+
+focus-ccw:
+  mod: mod1
+  key: k
+
+# Mover posição das janelas (Alt + Shift + J / K / Enter)
+swap-cw:
+  mod: mod2
+  key: j
+
+swap-ccw:
+  mod: mod2
+  key: k
+
+swap-main:
+  mod: mod2
+  key: enter
+
+# Redimensionar área principal (Ctrl + Alt + H / L)
+shrink-main:
+  mod: mod3
+  key: h
+
+expand-main:
+  mod: mod3
+  key: l
+
+# Quantidade de janelas na coluna principal (Alt + Shift + , / .)
+increase-main:
+  mod: mod2
+  key: ","
+
+decrease-main:
+  mod: mod2
+  key: "."
+
+# Mover janela focada para o Space 1..5 e acompanhar (Alt + Shift + 1..5)
+throw-space-1:
+  mod: mod2
+  key: "1"
+
+throw-space-2:
+  mod: mod2
+  key: "2"
+
+throw-space-3:
+  mod: mod2
+  key: "3"
+
+throw-space-4:
+  mod: mod2
+  key: "4"
+
+throw-space-5:
+  mod: mod2
+  key: "5"
+
+throw-space-left:
+  mod: mod2
+  key: left
+
+throw-space-right:
+  mod: mod2
+  key: right
+
+# Alternar flutuante (Alt + T), reorganizar (Alt + Z) e reiniciar (Ctrl + Alt + Q)
+toggle-float:
+  mod: mod1
+  key: t
+
+reevaluate-windows:
+  mod: mod1
+  key: z
+
+relaunch-amethyst:
+  mod: mod3
+  key: q

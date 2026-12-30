@@ -1,8 +1,8 @@
-vim.loader.enable() -- Lua bytecode cache for faster startup
+local ok, ui2 = pcall(require, "vim._core.ui2")
 
-require("vim._core.ui2").enable({
-  enable = true
-})
+if ok then
+  ui2.enable({ enable = true })
+end
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "

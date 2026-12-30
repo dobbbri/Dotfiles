@@ -7,7 +7,6 @@ vim.pack.add({
   "https://github.com/rafamadriz/friendly-snippets",
   "https://github.com/tpope/vim-fugitive",
   "https://github.com/MagicDuck/grug-far.nvim",
-  "https://github.com/mg979/vim-visual-multi",
   "https://github.com/catgoose/nvim-colorizer.lua",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/stevearc/conform.nvim",
@@ -28,9 +27,9 @@ local colorschemes = {
 }
 vim.cmd.colorscheme(colorschemes[2])
 
+require("plugins.mini")
 require("plugins.treesitter")
 require("plugins.lsp")
-require("plugins.mini")
 require("plugins.gitsigns")
 require("plugins.grugfar")
 require("plugins.colorizer")
