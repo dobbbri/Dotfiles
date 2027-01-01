@@ -9,24 +9,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
---- treesitter highlight, indent & folds ---
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
-  callback = function(args)
-    if pcall(vim.treesitter.start, args.buf) then
-      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      vim.wo[0][0].foldmethod = "expr"
-      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-    end
-  end,
-})
-
---- TextYankPost ---
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
-  callback = function() vim.hl.on_yank() end,
-})
-
 --- mini.files - exit on close ---
 vim.api.nvim_create_autocmd("User", {
   pattern = "MiniFilesBufferCreate",

@@ -1,6 +1,4 @@
 #!/bin/bash
-# to make execurable
-# chmod +x install_nodejs.sh
 
 echo "- Install Nodejs@24, npm and pnpm --------------------------------------------------"
 
